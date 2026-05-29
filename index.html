@@ -1,746 +1,769 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu | Samara Kitchen — Fusion Cuisine in Astoria, NY</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #1e0500; --bg2: #2c0a02; --bg3: #3a0e04;
-      --gold: #c9922a; --gold-lt: #e8b96a;
-      --cream: #f5ead8; --muted: #a07850;
-      --border: rgba(201,146,42,0.18);
-      --green: #2e7d4f; --green-lt: #3da066;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Montserrat', sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--cream); font-family: var(--font-sans); font-size: 15px; line-height: 1.65; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samara Kitchen — Menú</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --brown: #3d1a0e;
+    --brown-mid: #5c2a14;
+    --brown-light: #8b4513;
+    --gold: #c9963a;
+    --gold-light: #e8b84b;
+    --gold-pale: #f5dfa0;
+    --cream: #fdf6e8;
+    --cream-dark: #f0e6cc;
+    --text-dark: #1a0a04;
+    --text-mid: #4a2010;
+  }
 
-    /* ── TOP NAV ── */
-    nav.top-nav {
-      position: sticky; top: 0; z-index: 200;
-      background: rgba(30,5,0,0.97); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 48px; height: 72px;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .nav-logo img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
-    .nav-brand span:first-child { display: block; font-size: 15px; font-weight: 600; color: var(--cream); letter-spacing: .22em; }
-    .nav-brand span:last-child  { display: block; font-size: 10px; font-weight: 300; color: var(--gold); letter-spacing: .3em; margin-top: -2px; }
-    .nav-right { display: flex; align-items: center; gap: 20px; }
-    .nav-link { font-size: 11px; font-weight: 500; letter-spacing: .16em; color: var(--cream); opacity: .7; text-decoration: none; text-transform: uppercase; transition: opacity .2s; }
-    .nav-link:hover { opacity: 1; }
-    .btn-book { background: var(--gold); color: #1a0300; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; transition: background .2s; }
-    .btn-book:hover { background: var(--gold-lt); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* ── ORDER BUTTON in NAV ── */
-    .nav-order-btn {
-      background: var(--green); color: #fff; border: none; cursor: pointer;
-      font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .15em;
-      text-transform: uppercase; padding: 12px 20px;
-      display: flex; align-items: center; gap: 8px; transition: background .2s;
-      text-decoration: none;
-    }
-    .nav-order-btn:hover { background: var(--green-lt); }
-    .nav-order-btn svg { flex-shrink: 0; }
+  body {
+    background: var(--brown);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
 
-    /* ── HERO ── */
-    .hero { position: relative; min-height: 520px; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
-    .hero-bg { position: absolute; inset: 0; background-image: url('DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG'); background-size: cover; background-position: center 40%; filter: brightness(.28) saturate(.8); }
-    .hero-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 100%); }
-    .hero-content { position: relative; z-index: 2; padding: 60px 20px; }
-    .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
-    .hero-title { font-family: var(--font-serif); font-size: clamp(64px, 9vw, 110px); font-weight: 300; line-height: 1; color: var(--cream); margin-bottom: 20px; }
-    .hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
-    .hero-sub { font-family: var(--font-serif); font-size: 20px; font-style: italic; color: var(--muted); font-weight: 300; }
-    .hero-order-cta { margin-top: 32px; }
-    .btn-order-hero {
-      background: var(--green); color: #fff; border: none; cursor: pointer;
-      font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .2em;
-      text-transform: uppercase; padding: 18px 40px; transition: background .2s;
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-    }
-    .btn-order-hero:hover { background: var(--green-lt); }
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--brown);
+    padding: 48px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,150,58,.18) 0%, transparent 70%);
+  }
+  .logo-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-icon {
+    width: 160px;
+    height: auto;
+    border-radius: 8px;
+    filter: drop-shadow(0 0 14px rgba(201,150,58,.5));
+  }
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 18px rgba(201,150,58,.4);
+  }
+  .logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--gold-pale);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+  }
+  .gold-rule {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto;
+  }
 
-    /* ── PHOTO STRIP ── */
-    .photo-strip { display: grid; grid-template-columns: repeat(5, 1fr); height: 200px; overflow: hidden; }
-    .photo-strip-item { overflow: hidden; }
-    .photo-strip-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75) saturate(.9); transition: transform .5s, filter .5s; }
-    .photo-strip-item:hover img { transform: scale(1.08); filter: brightness(.95) saturate(1.1); }
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: linear-gradient(135deg, var(--brown-mid), var(--brown-light));
+    border-top: 1px solid rgba(201,150,58,.35);
+    border-bottom: 1px solid rgba(201,150,58,.35);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cream);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .5px;
+  }
+  .info-item svg { flex-shrink: 0; }
+  .info-item strong { color: var(--gold-light); }
 
-    /* ── CATEGORY NAV ── */
-    .cat-nav-wrapper { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 40px; }
-    .cat-nav { display: flex; flex-wrap: wrap; align-items: center; }
-    .cat-nav a { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 14px 16px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
-    .cat-nav a:hover { color: var(--cream); border-bottom-color: var(--gold); }
+  /* ── SPECIALS BAND ── */
+  .specials-band {
+    background: var(--gold);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+  .special-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--brown);
+  }
+  .special-pill span.dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--brown-mid);
+    display: inline-block;
+  }
 
-    /* ── SECTION ── */
-    .menu-section { max-width: 900px; margin: 0 auto; padding: 72px 40px 0; }
-    .section-head { margin-bottom: 40px; }
-    .section-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    .section-title { font-family: var(--font-serif); font-size: 44px; font-weight: 300; color: var(--cream); display: flex; align-items: center; gap: 24px; }
-    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  /* ── MAIN LAYOUT ── */
+  .page {
+    background: var(--cream);
+    max-width: 900px;
+    margin: 0 auto;
+  }
 
-    /* ── SECTION PHOTO BANNER ── */
-    .section-photo { width: 100%; height: 300px; overflow: hidden; border-radius: 4px; margin-bottom: 40px; position: relative; }
-    .section-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: transform .6s; }
-    .section-photo:hover img { transform: scale(1.04); }
-    .section-photo-label { position: absolute; bottom: 20px; left: 24px; font-family: var(--font-serif); font-size: 28px; font-style: italic; color: var(--cream); text-shadow: 0 2px 12px rgba(0,0,0,.7); pointer-events: none; }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
 
-    /* ── ORDER BUTTON (menu items) ── */
-    .add-btn {
-      background: transparent; border: 1px solid var(--gold); color: var(--gold);
-      font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: .15em;
-      text-transform: uppercase; cursor: pointer; padding: 7px 14px;
-      transition: background .2s, color .2s; white-space: nowrap; flex-shrink: 0;
-      display: flex; align-items: center; gap: 6px; text-decoration: none;
-    }
-    .add-btn:hover { background: var(--gold); color: #1a0300; }
+  /* ── SECTION ── */
+  .section {
+    padding: 28px 26px;
+    border-right: 1px solid rgba(139,69,19,.15);
+    border-bottom: 1px solid rgba(139,69,19,.15);
+  }
+  .section:nth-child(2n) { border-right: none; }
+  .section.full-width {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
 
-    /* ── FEATURED DISH CARDS ── */
-    .featured-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
-    .dish-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column; }
-    .dish-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
-    .dish-card-img { width: 100%; height: 200px; object-fit: cover; filter: brightness(.85); transition: filter .3s; }
-    .dish-card:hover .dish-card-img { filter: brightness(1); }
-    .dish-card-body { padding: 20px 22px 18px; flex: 1; display: flex; flex-direction: column; }
-    .dish-card-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--cream); margin-bottom: 8px; line-height: 1.25; }
-    .dish-card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; flex: 1; }
-    .dish-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
-    .dish-card-price { font-family: var(--font-serif); font-size: 20px; color: var(--gold); font-weight: 500; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .section-title-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
 
-    /* ── REGULAR MENU ITEMS ── */
-    .menu-items { display: flex; flex-direction: column; }
-    .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); gap: 20px; }
-    .menu-item:last-child { border-bottom: none; }
-    .menu-item-left { flex: 1; }
-    .menu-item-name { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--cream); margin-bottom: 5px; }
-    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 520px; }
-    .menu-item-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .menu-item-price { font-family: var(--font-serif); font-size: 18px; color: var(--gold); white-space: nowrap; font-weight: 500; }
-    .price-multi { text-align: right; }
-    .price-multi span { display: block; font-family: var(--font-serif); font-size: 16px; color: var(--gold); }
-    .price-multi small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .05em; }
+  /* ── MENU ITEM ── */
+  .item {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(139,69,19,.18);
+  }
+  .item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--brown);
+  }
+  .item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .item-desc {
+    font-size: .68rem;
+    color: var(--text-mid);
+    line-height: 1.4;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .item-addon {
+    font-size: .65rem;
+    color: var(--brown-light);
+    margin-top: 3px;
+    font-style: italic;
+  }
 
-    .menu-item.featured-item { background: linear-gradient(135deg, rgba(201,146,42,.08), rgba(201,146,42,.03)); border: 1px solid rgba(201,146,42,.25); border-radius: 4px; padding: 24px 22px; margin: 8px 0; }
-    .menu-item.featured-item .menu-item-name::after { content: ' FOR TWO'; font-size: 10px; font-family: var(--font-sans); letter-spacing: .2em; color: var(--gold); opacity: .7; font-weight: 600; vertical-align: middle; margin-left: 10px; }
+  /* ── SIGNATURE BOWLS ── */
+  .bowls-note {
+    background: var(--brown);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 7px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
 
-    /* ── SPLIT ── */
-    .split-section { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .split-photo { position: relative; min-height: 360px; }
-    .split-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: filter .4s; }
-    .split-photo:hover img { filter: brightness(.95); }
-    .split-items { padding: 28px 32px; background: var(--bg3); display: flex; flex-direction: column; justify-content: center; }
-    .split-items .menu-item { padding: 14px 0; }
+  /* ── POWER LUNCH ── */
+  .power-lunch {
+    background: var(--brown);
+    padding: 22px 26px;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid rgba(201,150,58,.3);
+  }
+  .pl-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .pl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .pl-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .85rem;
+    color: var(--gold-pale);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .pl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .pl-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(201,150,58,.25);
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .pl-day {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .pl-theme {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .8rem;
+    font-style: italic;
+    color: var(--gold-pale);
+    margin-bottom: 8px;
+  }
+  .pl-item-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .68rem;
+    color: var(--cream-dark);
+    margin-bottom: 3px;
+  }
+  .pl-item-row span:last-child { color: var(--gold-light); font-weight: 600; }
 
-    /* ── GALLERY ── */
-    .gallery-section { max-width: 900px; margin: 80px auto 0; padding: 0 40px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 32px; }
-    .gallery-item { overflow: hidden; border-radius: 2px; aspect-ratio: 1; }
-    .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
-    .gallery-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75) saturate(.85); transition: transform .5s, filter .4s; }
-    .gallery-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.1); }
+  /* ── KIDS & SIDES ── */
+  .combo-badge {
+    background: var(--gold);
+    color: var(--brown);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-top: 12px;
+    display: inline-block;
+  }
 
-    /* ── CTA ── */
-    .cta-section { text-align: center; padding: 100px 20px 80px; background: linear-gradient(to top, var(--bg2), var(--bg)); margin-top: 80px; border-top: 1px solid var(--border); }
-    .cta-eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-    .cta-title { font-family: var(--font-serif); font-size: 52px; font-weight: 300; color: var(--cream); margin-bottom: 12px; }
-    .cta-sub { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
-    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--gold); color: #1a0300; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 36px; transition: background .2s; display: inline-block; }
-    .btn-primary:hover { background: var(--gold-lt); }
-    .btn-green { background: var(--green); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 36px; transition: background .2s; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-green:hover { background: var(--green-lt); }
-    .btn-secondary { border: 1px solid var(--border); color: var(--cream); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 36px; transition: border-color .2s, color .2s; }
-    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  /* ── DRINKS ── */
+  .drink-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(139,69,19,.12);
+    font-size: .78rem;
+  }
+  .drink-item:last-child { border-bottom: none; }
+  .drink-name { color: var(--text-dark); font-weight: 400; }
+  .drink-price { color: var(--gold); font-weight: 600; font-family: 'Playfair Display', serif; }
+  .drink-note { font-size: .62rem; color: var(--text-mid); }
 
-    footer { background: var(--bg2); border-top: 1px solid var(--border); text-align: center; padding: 28px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
-    .spacer { height: 80px; }
+  /* ── QR + FOOTER ── */
+  .footer-section {
+    background: var(--brown);
+    padding: 32px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+  }
+  .qr-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-frame {
+    background: var(--cream);
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 30px rgba(201,150,58,.3);
+  }
+  #qrcode canvas, #qrcode img {
+    display: block;
+    border-radius: 4px;
+  }
+  .qr-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .85rem;
+    font-style: italic;
+    color: var(--gold-pale);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .contact-block {
+    text-align: center;
+  }
+  .contact-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+  }
+  .contact-addr {
+    font-size: .78rem;
+    color: var(--cream-dark);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(201,150,58,.15);
+    border: 1px solid rgba(201,150,58,.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .social-btn:hover { background: rgba(201,150,58,.3); }
+  .social-btn svg { fill: var(--gold-light); width: 16px; height: 16px; }
 
-    /* ── TOAST BANNER ── */
-    .toast-banner {
-      background: var(--green); color: #fff; text-align: center;
-      padding: 14px 20px; font-size: 12px; font-weight: 600; letter-spacing: .12em;
-      text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 12px;
-    }
-    .toast-banner a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .thank-you {
+    background: var(--gold);
+    padding: 12px;
+    text-align: center;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown);
+  }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav.top-nav { padding: 0 16px; }
-      .cat-nav-wrapper { padding: 0 16px; }
-      .cat-nav a { font-size: 9px; padding: 12px 10px; }
-      .menu-section, .gallery-section { padding: 48px 20px 0; }
-      .hero-title { font-size: 56px; }
-      .photo-strip { grid-template-columns: repeat(3, 1fr); height: 140px; }
-      .photo-strip-item:nth-child(4), .photo-strip-item:nth-child(5) { display: none; }
-      .featured-cards { grid-template-columns: 1fr; }
-      .split-section { grid-template-columns: 1fr; }
-      .split-photo { min-height: 0; position: static; }
-      .split-photo img { position: static; width: 100%; height: 220px; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-item.wide { grid-column: span 1; aspect-ratio: 1; }
-    }
-  </style>
+  /* ── HAPPY HOUR BANNER ── */
+  .hh-banner {
+    background: var(--cream-dark);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+  .hh-block { }
+  .hh-label {
+    font-family: 'Playfair Display', serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brown);
+  }
+  .hh-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--brown-mid);
+  }
+  .hh-divider { width: 1px; height: 40px; background: rgba(139,69,19,.25); }
+
+  /* ── TOAST ORDER BUTTON ── */
+  .toast-order-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #2e7d4f; color: #fff; text-decoration: none;
+    font-family: 'Montserrat', sans-serif; font-size: .75rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 4px;
+    transition: background .2s; white-space: nowrap;
+  }
+  .toast-order-btn:hover { background: #3da066; }
+
+  @media (max-width: 600px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .section { border-right: none; }
+    .section.full-width { grid-column: 1; }
+    .power-lunch { grid-column: 1; }
+    .pl-grid { grid-template-columns: 1fr 1fr; }
+    .hh-divider { display: none; }
+    .hh-banner { gap: 14px; }
+  }
+</style>
 </head>
 <body>
 
-<!-- ═══════════════════ TOAST BANNER ═══════════════════ -->
-<div class="toast-banner">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-  Order online &amp; pay securely — powered by Toast &nbsp;·&nbsp;
-  <a href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">Order Now →</a>
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-wrap">
+    <img class="logo-icon" src="Logo.jpg" alt="Samara Kitchen">
+    <div class="logo-title">Samara Kitchen</div>
+    <div class="logo-sub">Pasta · Grill · Sushi</div>
+    <div class="gold-rule"></div>
+  </div>
 </div>
 
-<!-- ═══════════════════ NAV ═══════════════════ -->
-<nav class="top-nav">
-  <a class="nav-logo" href="#">
-    <img src="Logo.jpg" alt="Samara Kitchen Logo" />
-    <div class="nav-brand">
-      <span>SAMARA</span>
-      <span>KITCHEN</span>
-    </div>
-  </a>
-  <div class="nav-right">
-    <a class="nav-link" href="#">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      Back to Home
-    </a>
-    <a class="nav-order-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963a" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.29 10.91a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    <span><strong>347.448.6713</strong></span>
+  </div>
+  <div class="info-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>27-24 21st Street, <strong>Astoria NY 11102</strong></span>
+  </div>
+  <div class="info-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963a" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Lun–Dom · Karaoke <strong>Sáb & Dom 5 PM</strong></span>
+  </div>
+  <div class="info-item">
+    <a class="toast-order-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
       Order Online
     </a>
-    <a class="btn-book" href="tel:+13474486713">Book a Table</a>
   </div>
-</nav>
-
-<!-- ═══════════════════ HERO ═══════════════════ -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Modern American Fusion &nbsp;·&nbsp; Pasta &nbsp;·&nbsp; Sushi</p>
-    <h1 class="hero-title">Our <em>Menu</em></h1>
-    <p class="hero-sub">Bold Flavors. Elevated Comfort.</p>
-    <div class="hero-order-cta">
-      <a class="btn-order-hero" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        Order Online — Pick Up or Delivery
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ PHOTO STRIP ═══════════════════ -->
-<div class="photo-strip">
-  <div class="photo-strip-item"><img src="IMG_5157.jpg" alt="Sushi Rolls" /></div>
-  <div class="photo-strip-item"><img src="IMG_5160.jpg" alt="Glazed Salmon" /></div>
-  <div class="photo-strip-item"><img src="IMG_5159.jpg" alt="Smash Burger" /></div>
-  <div class="photo-strip-item"><img src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="Pasta" /></div>
-  <div class="photo-strip-item"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
 </div>
 
-<!-- ═══════════════════ CATEGORY NAV ═══════════════════ -->
-<div class="cat-nav-wrapper">
-  <nav class="cat-nav">
-    <a href="#signature">Signature Dishes</a>
-    <a href="#sharing">For Sharing</a>
-    <a href="#starters">Starters &amp; Shareables</a>
-    <a href="#pasta">Pasta Signatures</a>
-    <a href="#burgers">Burgers</a>
-    <a href="#mains">Signature Mains</a>
-    <a href="#salad">Caesar Salad</a>
-    <a href="#sushi">Sushi &amp; Rolls</a>
-    <a href="#sides">Sides</a>
-    <a href="#kids">Kids Menu</a>
-    <a href="#desserts">Desserts</a>
-  </nav>
+<!-- SPECIALS BAND -->
+<div class="specials-band">
+  <div class="special-pill">🍺 Beer $5 <span class="dot"></span> House Wine $5</div>
+  <div class="special-pill">⭐ Happy Hour 3–7 PM <span class="dot"></span> Tapas & Drinks $4.99</div>
+  <div class="special-pill">🌅 Breakfast Coming Soon</div>
 </div>
 
+<!-- MAIN PAGE -->
+<div class="page">
+  <div class="menu-grid">
 
-<!-- ═══════════════════ SIGNATURE DISHES ═══════════════════ -->
-<section class="menu-section" id="signature">
-  <div class="section-head">
-    <p class="section-eyebrow">Not to Miss</p>
-    <h2 class="section-title">Signature Dishes</h2>
-  </div>
-  <div class="featured-cards">
-    <div class="dish-card">
-      <img class="dish-card-img" src="IMG_5157.jpg" alt="Tokyo Crispy Rice" />
-      <div class="dish-card-body">
-        <div class="dish-card-name">Tokyo Crispy Rice</div>
-        <div class="dish-card-desc">Crispy golden rice topped with creamy avocado, spicy mayo, and a delicate eel glaze.</div>
-        <div class="dish-card-footer">
-          <div class="dish-card-price">From $11.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
+    <!-- STARTERS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Starters</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Traditional Nachos</span><span class="item-price">$9.99</span></div>
+        <div class="item-desc">Tortilla chips con queso derretido y toppings clásicos.</div>
+        <div class="item-addon">+ Chicken $4 · + Shrimp $5</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Arepa Bites</span><span class="item-price">$10.99</span></div>
+        <div class="item-desc">Arepitas rellenas de pollo o carne desmechada.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Tostones Bites</span><span class="item-price">$10.99</span></div>
+        <div class="item-desc">Plátanos fritos con pollo o carne y queso derretido.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Wings Samara</span><span class="item-price">$11.99</span></div>
+        <div class="item-desc">Alitas de pollo con BBQ o cilantro ranch, acompañadas de vegetales.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Calamari Crunch</span><span class="item-price">$15.99</span></div>
+        <div class="item-desc">Calamares apanados, dorados y crujientes con marinara.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">OJ & Crunchy Chips</span><span class="item-price">$6.99</span></div>
+        <div class="item-desc">Jugo de naranja natural con chips de papa crujientes.</div>
       </div>
     </div>
-    <div class="dish-card">
-      <img class="dish-card-img" src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="La Carbonara Suprema" />
-      <div class="dish-card-body">
-        <div class="dish-card-name">La Carbonara Suprema</div>
-        <div class="dish-card-desc">Rich and silky Roman-style carbonara with crispy guanciale, egg yolk, and aged parmesan.</div>
-        <div class="dish-card-footer">
-          <div class="dish-card-price">$19.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-    </div>
-    <div class="dish-card">
-      <img class="dish-card-img" src="IMG_5158.jpg" alt="Ribeye Steak" />
-      <div class="dish-card-body">
-        <div class="dish-card-name">Ribeye Steak 18oz — Chef's Cut</div>
-        <div class="dish-card-desc">Premium hand-cut ribeye finished with smoky chimichurri. +$8 garlic butter shrimp upgrade.</div>
-        <div class="dish-card-footer">
-          <div class="dish-card-price">$49</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-    </div>
-    <div class="dish-card">
-      <img class="dish-card-img" src="8983E8D1-CE66-4212-ABCF-1267EAF50017.JPG" alt="Chicken Roulade Supreme" />
-      <div class="dish-card-body">
-        <div class="dish-card-name">Chicken Roulade Supreme</div>
-        <div class="dish-card-desc">Chicken breast rolled with prosciutto, mozzarella, and pesto, baked in marinara. With mashed potato.</div>
-        <div class="dish-card-footer">
-          <div class="dish-card-price">$23</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<div class="spacer"></div>
+    <!-- MAIN PLATES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Main Plates</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Grilled Chicken Chimichurri</span><span class="item-price">$15.99</span></div>
+        <div class="item-desc">Pechuga a la parrilla con chimichurri fresco, arroz y caraotas.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Golden Garlic Butter Shrimp</span><span class="item-price">$16.99</span></div>
+        <div class="item-desc">Camarones salteados en mantequilla de ajo, arroz y vegetales frescos.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">BBQ Ribs</span><span class="item-price">$18.99</span></div>
+        <div class="item-desc">Costillas al horno bañadas en salsa BBQ intensa.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Lemon Butter Salmon</span><span class="item-price">$19.99</span></div>
+        <div class="item-desc">Salmón con salsa cítrica de mantequilla y brócoli salteado.</div>
+      </div>
+    </div>
 
-<!-- ═══════════════════ FOR SHARING ═══════════════════ -->
-<section class="menu-section" id="sharing">
-  <div class="section-head">
-    <p class="section-eyebrow">For Two</p>
-    <h2 class="section-title">For Sharing</h2>
-  </div>
-  <div class="split-section">
-    <div class="split-photo"><img src="DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG" alt="Grand Board" /></div>
-    <div class="split-items">
-      <div class="menu-item featured-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Samara Grand Surf &amp; Turf Board</div>
-          <div class="menu-item-desc">18oz ribeye, garlic butter shrimp, Argentine chorizo, fries, vegetables, chimichurri &amp; BBQ sauces.</div>
+    <!-- PASTA -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Pasta</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Chicken Alfredo</span><span class="item-price">$14.99</span></div>
+        <div class="item-desc">Pasta cremosa con pollo tierno a la parrilla.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Spicy Shrimp Pasta</span><span class="item-price">$15.99</span></div>
+        <div class="item-desc">Pasta cremosa con camarones salteados y un toque picante.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Chicken Parmesan</span><span class="item-price">$16.99</span></div>
+        <div class="item-desc">Pollo apanado con marinara y queso derretido sobre pasta.</div>
+      </div>
+      <div class="item-addon" style="margin-top:8px; padding:7px 10px; background:rgba(139,69,19,.08); border-radius:4px; border-left:3px solid var(--gold);">
+        Sustituye pollo por camarones en cualquier pasta
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Burgers</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Tennessee Burger</span><span class="item-price">$14.99</span></div>
+        <div class="item-desc">Carne de res jugosa en brioche, cheddar, cebolla caramelizada y papas fritas.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Chicken Burger</span><span class="item-price">$13.99</span></div>
+        <div class="item-desc">Pechuga crujiente en brioche con toppings frescos y papas fritas.</div>
+      </div>
+      <div class="item-addon" style="margin-top:6px;">+ Bacon $1</div>
+    </div>
+
+    <!-- SIGNATURE BOWLS full width -->
+    <div class="section full-width" style="background:rgba(61,26,14,.04);">
+      <div class="section-header">
+        <div class="section-title">Signature Bowls</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="bowls-note">Todos los bowls — $14.99 · Add avocado +$2 · Extra protein +$4</div>
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px;">
+        <div class="item" style="border:1px solid rgba(139,69,19,.2); border-radius:6px; padding:12px; margin-bottom:0;">
+          <div class="item-name" style="font-size:1rem;">Pabellón Bowl</div>
+          <div class="item-desc" style="margin-top:6px;">Carne desmechada, arroz blanco, caraotas negras, tajadas, huevo frito y queso.</div>
         </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$78</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
+        <div class="item" style="border:1px solid rgba(139,69,19,.2); border-radius:6px; padding:12px; margin-bottom:0;">
+          <div class="item-name" style="font-size:1rem;">Grilled Shrimp Bowl</div>
+          <div class="item-desc" style="margin-top:6px;">Camarones a la parrilla sobre arroz con cebolla y pimientos salteados.</div>
+        </div>
+        <div class="item" style="border:1px solid rgba(139,69,19,.2); border-radius:6px; padding:12px; margin-bottom:0;">
+          <div class="item-name" style="font-size:1rem;">Mexican Bowl</div>
+          <div class="item-desc" style="margin-top:6px;">Steak a la parrilla con pico de gallo, aguacate, caraotas negras y cotija.</div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<div class="spacer"></div>
-
-<!-- ═══════════════════ STARTERS ═══════════════════ -->
-<section class="menu-section" id="starters">
-  <div class="section-head">
-    <p class="section-eyebrow">To Start</p>
-    <h2 class="section-title">Starters &amp; Shareables</h2>
-  </div>
-  <div class="section-photo">
-    <img src="BEB33E6B-977F-412F-A044-07C3D0399885.JPG" alt="Starters" />
-    <span class="section-photo-label">Perfect for sharing</span>
-  </div>
-  <div class="menu-items">
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Rock Shrimp Tempura</div>
-        <div class="menu-item-desc">Lightly battered crispy shrimp tossed in a creamy spicy sauce, finished with scallions.</div>
+    <!-- POWER LUNCH full width -->
+    <div class="power-lunch">
+      <div class="pl-header">
+        <div class="pl-title">⚡ Power Lunch Specials</div>
+        <div class="pl-sub">Lunes – Viernes · 11 AM – 4 PM · Freshness Every Day</div>
       </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$15.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Crispy Calamari Marinara</div>
-        <div class="menu-item-desc">Lightly fried calamari with house-made marinara and fresh lemon.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$15.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Sticky BBQ Wings</div>
-        <div class="menu-item-desc">Juicy wings glazed in smoky BBQ sauce, caramelized to perfection.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$11.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Loaded Fries</div>
-        <div class="menu-item-desc">Crispy fries with melted cheese, smoked bacon, scallions, and house sauce.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$12.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Crispy Burrata</div>
-        <div class="menu-item-desc">Golden burrata over warm marinara, finished with parmesan and pistachio.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$14.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ PASTA ═══════════════════ -->
-<section class="menu-section" id="pasta">
-  <div class="section-head">
-    <p class="section-eyebrow">Handcrafted</p>
-    <h2 class="section-title">Pasta Signatures</h2>
-  </div>
-  <div class="split-section">
-    <div class="split-items">
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Chicken Parmesan Classico</div>
-          <div class="menu-item-desc">Crispy breaded chicken, rich marinara, melted mozzarella, over pasta.</div>
+      <div class="pl-grid">
+        <div class="pl-card">
+          <div class="pl-day">Monday</div>
+          <div class="pl-theme">Light & Balanced</div>
+          <div class="pl-item-row"><span>Herb Grilled Chicken Plate</span><span>$11.99</span></div>
+          <div class="pl-item-row"><span>Sautéed Shrimp Veggie Plate</span><span>$12.99</span></div>
         </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$17.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
+        <div class="pl-card">
+          <div class="pl-day">Tuesday</div>
+          <div class="pl-theme">Crunch & Sea</div>
+          <div class="pl-item-row"><span>Grilled Pork Chop Plate</span><span>$11.99</span></div>
+          <div class="pl-item-row"><span>Grilled Tempura Tilapia</span><span>$12.99</span></div>
         </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Spicy Shrimp Vodka Pasta</div>
-          <div class="menu-item-desc">Shrimp in creamy tomato vodka sauce with a subtle spicy finish.</div>
+        <div class="pl-card">
+          <div class="pl-day">Wednesday</div>
+          <div class="pl-theme">Sauces & Comfort</div>
+          <div class="pl-item-row"><span>Chicken in Green Sauce</span><span>$11.99</span></div>
+          <div class="pl-item-row"><span>BBQ Ribs Plate</span><span>$12.99</span></div>
         </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$16.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
+        <div class="pl-card">
+          <div class="pl-day">Thursday</div>
+          <div class="pl-theme">Classic Favorites</div>
+          <div class="pl-item-row"><span>Chicken Parmesan Plate</span><span>$11.99</span></div>
+          <div class="pl-item-row"><span>Grilled Steak Plate</span><span>$12.99</span></div>
         </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Pesto Chicken Fettuccine</div>
-          <div class="menu-item-desc">Grilled chicken with fresh basil pesto and parmesan over fettuccine.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$15.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">La Carbonara Suprema</div>
-          <div class="menu-item-desc">Roman-style carbonara with guanciale, egg yolk, and aged parmesan.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$19.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
+        <div class="pl-card">
+          <div class="pl-day">Friday</div>
+          <div class="pl-theme">House Specials</div>
+          <div class="pl-item-row"><span>Samara Mixed Grill</span><span>$12.99</span></div>
+          <div class="pl-item-row"><span>Pabellón Plate</span><span>$11.99</span></div>
         </div>
       </div>
     </div>
-    <div class="split-photo"><img src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="Pasta" /></div>
-  </div>
-</section>
 
-<div class="spacer"></div>
+    <!-- KIDS MENU -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Kids Menu</div>
+        <div class="section-title-line"></div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Butter Pasta</span><span class="item-price">$6.99</span></div>
+        <div class="item-desc">Pasta simple en mantequilla, suave y deliciosa.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Crispy Chicken Burger</span><span class="item-price">$7.99</span></div>
+        <div class="item-desc">Pollo crujiente dorado en pan suave.</div>
+      </div>
+      <div class="item">
+        <div class="item-row"><span class="item-name">Chicken Tenders</span><span class="item-price">$10.99</span></div>
+        <div class="item-desc">Tiras de pollo jugosas y crujientes.</div>
+      </div>
+      <div class="combo-badge">Make it a Combo +$3 · Incluye papas y jugo</div>
+    </div>
 
-<!-- ═══════════════════ BURGERS ═══════════════════ -->
-<section class="menu-section" id="burgers">
-  <div class="section-head">
-    <p class="section-eyebrow">All on Brioche</p>
-    <h2 class="section-title">Burgers</h2>
-  </div>
-  <div class="split-section">
-    <div class="split-photo"><img src="IMG_5159.jpg" alt="Burgers" /></div>
-    <div class="split-items">
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Tennessee Smoke Burger</div>
-          <div class="menu-item-desc">Beef patty, cheddar, smoked bacon, BBQ glaze, caramelized onions on brioche.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$16.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
+    <!-- SIDES & DRINKS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Sides</div>
+        <div class="section-title-line"></div>
       </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Barbecue Cheeseburger</div>
-          <div class="menu-item-desc">Classic beef burger with melted cheese, crispy bacon, and smoky BBQ sauce.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$16.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
+      <div class="drink-item"><span class="drink-name">Fries <span class="drink-note">– Papas doradas</span></span><span class="drink-price">$5</span></div>
+      <div class="drink-item"><span class="drink-name">Rice <span class="drink-note">– Arroz blanco</span></span><span class="drink-price">$5</span></div>
+      <div class="drink-item"><span class="drink-name">Beans <span class="drink-note">– Caraotas negras</span></span><span class="drink-price">$5</span></div>
+      <div class="drink-item"><span class="drink-name">Rice & Beans Combo</span><span class="drink-price">$7</span></div>
+
+      <div style="height:18px;"></div>
+      <div class="section-header" style="margin-bottom:10px;">
+        <div class="section-title">Drinks</div>
+        <div class="section-title-line"></div>
       </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Chicken Burger</div>
-          <div class="menu-item-desc">Grilled or crispy chicken, lettuce, tomato, and house sauce on brioche.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$15.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
+      <div class="drink-item"><span class="drink-name">Soda <span class="drink-note">Coke, Sprite…</span></span><span class="drink-price">$2.50</span></div>
+      <div class="drink-item"><span class="drink-name">Water <span class="drink-note">Botella</span></span><span class="drink-price">$2</span></div>
+      <div class="drink-item"><span class="drink-name">San Pellegrino Small</span><span class="drink-price">$4</span></div>
+      <div class="drink-item"><span class="drink-name">San Pellegrino Large</span><span class="drink-price">$7</span></div>
+    </div>
+
+  </div><!-- end menu-grid -->
+
+  <!-- HAPPY HOUR STRIP -->
+  <div class="hh-banner">
+    <div class="hh-block">
+      <div class="hh-label">🥂 Happy Hour</div>
+      <div class="hh-val">Todos los días · 3 PM – 7 PM</div>
+      <div style="font-size:.65rem; color:var(--text-mid);">Último pedido de comida: 6:45 PM</div>
+    </div>
+    <div class="hh-divider"></div>
+    <div class="hh-block">
+      <div class="hh-label">🍻 Tapas & Drinks</div>
+      <div class="hh-val" style="font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--brown);">$4.99 cada uno</div>
+    </div>
+    <div class="hh-divider"></div>
+    <div class="hh-block">
+      <div class="hh-label">🎤 Karaoke Nights</div>
+      <div class="hh-val">Sáb & Dom · desde las 5 PM</div>
     </div>
   </div>
-</section>
 
-<div class="spacer"></div>
-
-<!-- ═══════════════════ SIGNATURE MAINS ═══════════════════ -->
-<section class="menu-section" id="mains">
-  <div class="section-head">
-    <p class="section-eyebrow">Entrées</p>
-    <h2 class="section-title">Signature Mains</h2>
-  </div>
-  <div class="section-photo">
-    <img src="IMG_5160.jpg" alt="Honey Garlic Glazed Salmon" />
-    <span class="section-photo-label">Honey Garlic Glazed Salmon</span>
-  </div>
-  <div class="menu-items">
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Honey Garlic Glazed Salmon</div>
-        <div class="menu-item-desc">Pan-seared salmon with sweet garlic glaze and seasonal vegetables.</div>
+  <!-- FOOTER / QR -->
+  <div class="footer-section">
+    <div class="qr-block">
+      <div class="qr-frame">
+        <div id="qrcode"></div>
       </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$26</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
+      <div class="qr-label">Escanea para el menú digital</div>
     </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Garlic Butter Shrimp Plate</div>
-        <div class="menu-item-desc">Succulent shrimp sautéed in garlic butter, served with vegetables.</div>
+    <div class="contact-block">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:.8rem; font-style:italic; color:var(--gold-pale); letter-spacing:2px; margin-bottom:6px;">Reservaciones & pedidos</div>
+      <div class="contact-phone">347.448.6713</div>
+      <div class="contact-addr">
+        27-24 21st Street<br>
+        Astoria, NY 11102
       </div>
-      <div class="menu-item-right">
-        <div class="price-multi">
-          <small>With Rice</small><span>$20.99</span>
-          <small style="margin-top:4px">With Pasta</small><span>$22.99</span>
+      <div class="social-row">
+        <!-- Facebook -->
+        <div class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
         </div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Teriyaki Chicken Bowl</div>
-        <div class="menu-item-desc">Grilled chicken with teriyaki glaze, rice and vegetables.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$17.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ CAESAR SALAD ═══════════════════ -->
-<section class="menu-section" id="salad">
-  <div class="section-head">
-    <p class="section-eyebrow">Greens</p>
-    <h2 class="section-title">Caesar Salad</h2>
-  </div>
-  <div class="menu-items">
-    <div class="menu-item">
-      <div class="menu-item-left">
-        <div class="menu-item-name">Classic Caesar</div>
-        <div class="menu-item-desc">Fresh romaine, parmesan, croutons, and Caesar dressing. Add Chicken +$4 · Shrimp +$5 · Salmon +$8.</div>
-      </div>
-      <div class="menu-item-right">
-        <div class="menu-item-price">$10.99</div>
-        <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ SUSHI ═══════════════════ -->
-<section class="menu-section" id="sushi">
-  <div class="section-head">
-    <p class="section-eyebrow">Fresh Daily</p>
-    <h2 class="section-title">Sushi &amp; Rolls</h2>
-  </div>
-  <div class="split-section">
-    <div class="split-photo"><img src="IMG_5156.jpg" alt="Sushi & Rolls" /></div>
-    <div class="split-items">
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Tokyo Roll</div>
-          <div class="menu-item-desc">Tuna, salmon, avocado, cucumber, jalapeño, spicy mayo.</div>
+        <!-- Instagram -->
+        <div class="social-btn">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01" stroke="#3d1a0e" stroke-width="2" fill="none"/></svg>
         </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$17.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Dynamite Roll</div>
-          <div class="menu-item-desc">Spicy tuna and asparagus with eel sauce.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$16.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left">
-          <div class="menu-item-name">Tempura Crunch Roll</div>
-          <div class="menu-item-desc">Crispy shrimp tempura with cucumber and spicy mayo.</div>
-        </div>
-        <div class="menu-item-right">
-          <div class="menu-item-price">$16.99</div>
-          <a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a>
+        <!-- TikTok -->
+        <div class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.17a8.16 8.16 0 004.77 1.52V7.25a4.85 4.85 0 01-1-.56z"/></svg>
         </div>
       </div>
     </div>
   </div>
-</section>
 
-<div class="spacer"></div>
+  <div class="thank-you">★ ★  Thank You For Supporting Local!  ★ ★</div>
+</div><!-- end page -->
 
-<!-- ═══════════════════ SIDES ═══════════════════ -->
-<section class="menu-section" id="sides">
-  <div class="section-head">
-    <p class="section-eyebrow">Add On</p>
-    <h2 class="section-title">Sides</h2>
-  </div>
-  <div class="menu-items">
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">French Fries</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$4.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Mashed Potato</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Baked Potato</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Sautéed Vegetables</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Rice</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$4.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ KIDS MENU ═══════════════════ -->
-<section class="menu-section" id="kids">
-  <div class="section-head">
-    <p class="section-eyebrow">Includes Juice or Soda</p>
-    <h2 class="section-title">Kids Menu</h2>
-  </div>
-  <div class="menu-items">
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Butter Pasta</div><div class="menu-item-desc">Simple pasta with butter and parmesan.</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$9.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Chicken Tenders &amp; Fries</div><div class="menu-item-desc">Crispy tenders with fries.</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$10.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-    <div class="menu-item">
-      <div class="menu-item-left"><div class="menu-item-name">Chicken Burger &amp; Fries</div><div class="menu-item-desc">Signature crispy chicken burger with fries.</div></div>
-      <div class="menu-item-right"><div class="menu-item-price">$11.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-    </div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ DESSERTS ═══════════════════ -->
-<section class="menu-section" id="desserts">
-  <div class="section-head">
-    <p class="section-eyebrow">Sweet Finish</p>
-    <h2 class="section-title">Desserts</h2>
-  </div>
-  <div class="split-section">
-    <div class="split-items">
-      <div class="menu-item">
-        <div class="menu-item-left"><div class="menu-item-name">Classic Tiramisu</div><div class="menu-item-desc">Espresso-soaked layers with mascarpone cream.</div></div>
-        <div class="menu-item-right"><div class="menu-item-price">$8.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-left"><div class="menu-item-name">Chocolate Lava Cake</div><div class="menu-item-desc">Warm cake with a molten center.</div></div>
-        <div class="menu-item-right"><div class="menu-item-price">$10.99</div><a class="add-btn" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">+ Order</a></div>
-      </div>
-    </div>
-    <div class="split-photo"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
-  </div>
-</section>
-
-<div class="spacer"></div>
-
-<!-- ═══════════════════ GALLERY ═══════════════════ -->
-<section class="gallery-section">
-  <div class="section-head">
-    <p class="section-eyebrow">From Our Kitchen</p>
-    <h2 class="section-title">Gallery</h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-item tall"><img src="IMG_5159.jpg" alt="Smash Burger" /></div>
-    <div class="gallery-item"><img src="IMG_5157.jpg" alt="Sushi Rolls" /></div>
-    <div class="gallery-item"><img src="IMG_5160.jpg" alt="Glazed Salmon" /></div>
-    <div class="gallery-item"><img src="IMG_5158.jpg" alt="Grilled Octopus" /></div>
-    <div class="gallery-item"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
-    <div class="gallery-item wide"><img src="DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG" alt="Dishes" /></div>
-  </div>
-</section>
-
-<!-- ═══════════════════ CTA ═══════════════════ -->
-<section class="cta-section">
-  <p class="cta-eyebrow">Ready to dine?</p>
-  <h2 class="cta-title">Walk-ins welcome.<br>Reservations guaranteed.</h2>
-  <p class="cta-sub">Astoria, NY &nbsp;·&nbsp; (347) 448-6713</p>
-  <div class="cta-buttons">
-    <a class="btn-green" href="https://order.toasttab.com/online/samara-kitchen-27-24-21st-street" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      Order Online Now
-    </a>
-    <a class="btn-primary" href="tel:+13474486713">Book a Table — (347) 448-6713</a>
-    <a class="btn-secondary" href="#">Back to Home</a>
-  </div>
-</section>
-
-<footer>
-  &copy; 2025 Samara Kitchen &nbsp;·&nbsp; Fusion Cuisine &nbsp;·&nbsp; Astoria, NY &nbsp;·&nbsp; (347) 448-6713
-</footer>
-
+<script>
+new QRCode(document.getElementById("qrcode"), {
+  text: "https://samarakitchen.netlify.app",
+  width: 140,
+  height: 140,
+  colorDark: "#3d1a0e",
+  colorLight: "#fdf6e8",
+  correctLevel: QRCode.CorrectLevel.H
+});
+</script>
 </body>
 </html>
