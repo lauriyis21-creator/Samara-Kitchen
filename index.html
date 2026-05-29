@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Samara Kitchen — Fusion Cuisine in Astoria, NY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #1e0500; --bg2: #2c0a02; --bg3: #3a0e04;
+      --gold: #c9922a; --gold-lt: #e8b96a;
+      --cream: #f5ead8; --muted: #a07850;
+      --border: rgba(201,146,42,0.18);
+      --green: #2e7d4f; --green-lt: #3da066;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: var(--font-sans); font-size: 15px; line-height: 1.65; }
+
+    /* ── TOP NAV ── */
+    nav.top-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(30,5,0,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-logo img { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
+    .nav-brand span:first-child { display: block; font-size: 15px; font-weight: 600; color: var(--cream); letter-spacing: .22em; }
+    .nav-brand span:last-child  { display: block; font-size: 10px; font-weight: 300; color: var(--gold); letter-spacing: .3em; margin-top: -2px; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-link { font-size: 11px; font-weight: 500; letter-spacing: .16em; color: var(--cream); opacity: .7; text-decoration: none; text-transform: uppercase; transition: opacity .2s; }
+    .nav-link:hover { opacity: 1; }
+    .btn-book { background: var(--gold); color: #1a0300; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; transition: background .2s; }
+    .btn-book:hover { background: var(--gold-lt); }
+
+    /* ── CART BUTTON in NAV ── */
+    .nav-cart-btn {
+      position: relative; background: var(--green); color: #fff; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .15em;
+      text-transform: uppercase; padding: 12px 20px;
+      display: flex; align-items: center; gap: 8px; transition: background .2s;
+    }
+    .nav-cart-btn:hover { background: var(--green-lt); }
+    .nav-cart-btn svg { flex-shrink: 0; }
+    .cart-count {
+      background: var(--gold); color: #1a0300; border-radius: 50%;
+      width: 20px; height: 20px; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0); transition: opacity .2s, transform .2s;
+    }
+    .cart-count.visible { opacity: 1; transform: scale(1); }
+
+    /* ── HERO ── */
+    .hero { position: relative; min-height: 520px; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG'); background-size: cover; background-position: center 40%; filter: brightness(.28) saturate(.8); }
+    .hero-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 60px 20px; }
+    .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .hero-title { font-family: var(--font-serif); font-size: clamp(64px, 9vw, 110px); font-weight: 300; line-height: 1; color: var(--cream); margin-bottom: 20px; }
+    .hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .hero-sub { font-family: var(--font-serif); font-size: 20px; font-style: italic; color: var(--muted); font-weight: 300; }
+    .hero-order-cta { margin-top: 32px; }
+    .btn-order-hero {
+      background: var(--green); color: #fff; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase; padding: 18px 40px; transition: background .2s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-order-hero:hover { background: var(--green-lt); }
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip { display: grid; grid-template-columns: repeat(5, 1fr); height: 200px; overflow: hidden; }
+    .photo-strip-item { overflow: hidden; }
+    .photo-strip-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75) saturate(.9); transition: transform .5s, filter .5s; }
+    .photo-strip-item:hover img { transform: scale(1.08); filter: brightness(.95) saturate(1.1); }
+
+    /* ── CATEGORY NAV ── */
+    .cat-nav-wrapper { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 40px; }
+    .cat-nav { display: flex; flex-wrap: wrap; align-items: center; }
+    .cat-nav a { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 14px 16px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+    .cat-nav a:hover { color: var(--cream); border-bottom-color: var(--gold); }
+
+    /* ── SECTION ── */
+    .menu-section { max-width: 900px; margin: 0 auto; padding: 72px 40px 0; }
+    .section-head { margin-bottom: 40px; }
+    .section-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .section-title { font-family: var(--font-serif); font-size: 44px; font-weight: 300; color: var(--cream); display: flex; align-items: center; gap: 24px; }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── SECTION PHOTO BANNER ── */
+    .section-photo { width: 100%; height: 300px; overflow: hidden; border-radius: 4px; margin-bottom: 40px; position: relative; }
+    .section-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: transform .6s; }
+    .section-photo:hover img { transform: scale(1.04); }
+    .section-photo-label { position: absolute; bottom: 20px; left: 24px; font-family: var(--font-serif); font-size: 28px; font-style: italic; color: var(--cream); text-shadow: 0 2px 12px rgba(0,0,0,.7); pointer-events: none; }
+
+    /* ── ADD BUTTON ── */
+    .add-btn {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      font-family: var(--font-sans); font-size: 10px; font-weight: 600; letter-spacing: .15em;
+      text-transform: uppercase; cursor: pointer; padding: 7px 14px;
+      transition: background .2s, color .2s; white-space: nowrap; flex-shrink: 0;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .add-btn:hover { background: var(--gold); color: #1a0300; }
+    .add-btn.in-cart { background: var(--green); border-color: var(--green); color: #fff; }
+    .add-btn.in-cart:hover { background: #c0392b; border-color: #c0392b; }
+
+    /* ── FEATURED DISH CARDS ── */
+    .featured-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .dish-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column; }
+    .dish-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+    .dish-card-img { width: 100%; height: 200px; object-fit: cover; filter: brightness(.85); transition: filter .3s; }
+    .dish-card:hover .dish-card-img { filter: brightness(1); }
+    .dish-card-body { padding: 20px 22px 18px; flex: 1; display: flex; flex-direction: column; }
+    .dish-card-name { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--cream); margin-bottom: 8px; line-height: 1.25; }
+    .dish-card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; flex: 1; }
+    .dish-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+    .dish-card-price { font-family: var(--font-serif); font-size: 20px; color: var(--gold); font-weight: 500; }
+
+    /* ── REGULAR MENU ITEMS ── */
+    .menu-items { display: flex; flex-direction: column; }
+    .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); gap: 20px; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-left { flex: 1; }
+    .menu-item-name { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--cream); margin-bottom: 5px; }
+    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 520px; }
+    .menu-item-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .menu-item-price { font-family: var(--font-serif); font-size: 18px; color: var(--gold); white-space: nowrap; font-weight: 500; }
+    .price-multi { text-align: right; }
+    .price-multi span { display: block; font-family: var(--font-serif); font-size: 16px; color: var(--gold); }
+    .price-multi small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .05em; }
+
+    .menu-item.featured-item { background: linear-gradient(135deg, rgba(201,146,42,.08), rgba(201,146,42,.03)); border: 1px solid rgba(201,146,42,.25); border-radius: 4px; padding: 24px 22px; margin: 8px 0; }
+    .menu-item.featured-item .menu-item-name::after { content: ' FOR TWO'; font-size: 10px; font-family: var(--font-sans); letter-spacing: .2em; color: var(--gold); opacity: .7; font-weight: 600; vertical-align: middle; margin-left: 10px; }
+
+    /* ── SPLIT ── */
+    .split-section { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .split-photo { position: relative; min-height: 360px; }
+    .split-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: filter .4s; }
+    .split-photo:hover img { filter: brightness(.95); }
+    .split-items { padding: 28px 32px; background: var(--bg3); display: flex; flex-direction: column; justify-content: center; }
+    .split-items .menu-item { padding: 14px 0; }
+
+    /* ── GALLERY ── */
+    .gallery-section { max-width: 900px; margin: 80px auto 0; padding: 0 40px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 32px; }
+    .gallery-item { overflow: hidden; border-radius: 2px; aspect-ratio: 1; }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75) saturate(.85); transition: transform .5s, filter .4s; }
+    .gallery-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.1); }
+
+    /* ── CTA ── */
+    .cta-section { text-align: center; padding: 100px 20px 80px; background: linear-gradient(to top, var(--bg2), var(--bg)); margin-top: 80px; border-top: 1px solid var(--border); }
+    .cta-eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .cta-title { font-family: var(--font-serif); font-size: 52px; font-weight: 300; color: var(--cream); margin-bottom: 12px; }
+    .cta-sub { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: #1a0300; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 36px; transition: background .2s; }
+    .btn-primary:hover { background: var(--gold-lt); }
+    .btn-secondary { border: 1px solid var(--border); color: var(--cream); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 16px 36px; transition: border-color .2s, color .2s; }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    footer { background: var(--bg2); border-top: 1px solid var(--border); text-align: center; padding: 28px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+    .spacer { height: 80px; }
+
+    /* ═══════════════════════════════════
+       CART DRAWER
+    ═══════════════════════════════════ */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 300;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw;
+      background: var(--bg2); z-index: 400; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+      border-left: 1px solid var(--border);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 28px; border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cart-header h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 400; color: var(--cream); }
+    .cart-header-sub { font-size: 11px; color: var(--muted); letter-spacing: .1em; margin-top: 2px; }
+    .cart-close {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 24px; line-height: 1; padding: 4px; transition: color .2s;
+    }
+    .cart-close:hover { color: var(--cream); }
+
+    /* Order type tabs */
+    .order-type-tabs { display: flex; padding: 16px 28px; gap: 10px; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+    .order-tab {
+      flex: 1; padding: 10px; border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+    }
+    .order-tab.active { background: var(--gold); border-color: var(--gold); color: #1a0300; }
+
+    /* Cart items list */
+    .cart-items { flex: 1; overflow-y: auto; padding: 8px 0; }
+    .cart-items::-webkit-scrollbar { width: 4px; }
+    .cart-items::-webkit-scrollbar-track { background: transparent; }
+    .cart-items::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .cart-empty { text-align: center; padding: 60px 28px; color: var(--muted); }
+    .cart-empty-icon { font-size: 48px; margin-bottom: 16px; opacity: .4; }
+    .cart-empty p { font-family: var(--font-serif); font-size: 22px; font-weight: 300; margin-bottom: 8px; color: var(--cream); }
+    .cart-empty small { font-size: 12px; }
+
+    .cart-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 28px; border-bottom: 1px solid rgba(201,146,42,.08);
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-family: var(--font-serif); font-size: 17px; color: var(--cream); line-height: 1.3; }
+    .cart-item-variant { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .cart-item-price { font-family: var(--font-serif); font-size: 16px; color: var(--gold); white-space: nowrap; }
+    .qty-controls { display: flex; align-items: center; gap: 0; }
+    .qty-btn {
+      width: 28px; height: 28px; border: 1px solid var(--border); background: transparent;
+      color: var(--cream); font-size: 16px; cursor: pointer; transition: background .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: var(--bg3); }
+    .qty-btn.minus:hover { background: #8b0000; border-color: #8b0000; }
+    .qty-num { width: 32px; text-align: center; font-size: 14px; color: var(--cream); font-weight: 600; }
+
+    /* Cart footer */
+    .cart-footer { padding: 20px 28px; border-top: 1px solid var(--border); flex-shrink: 0; background: var(--bg2); }
+    .cart-totals { margin-bottom: 18px; }
+    .cart-total-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .cart-total-row.grand { font-family: var(--font-serif); font-size: 22px; color: var(--cream); font-weight: 500; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .cart-total-row.grand span:last-child { color: var(--gold); }
+
+    /* Checkout form */
+    .checkout-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .form-input {
+      background: var(--bg3); border: 1px solid var(--border); color: var(--cream);
+      font-family: var(--font-sans); font-size: 13px; padding: 11px 14px;
+      outline: none; transition: border-color .2s; width: 100%;
+    }
+    .form-input::placeholder { color: var(--muted); }
+    .form-input:focus { border-color: var(--gold); }
+    .form-input.textarea { resize: vertical; min-height: 60px; }
+
+    .btn-place-order {
+      width: 100%; background: var(--green); color: #fff; border: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; padding: 18px; transition: background .2s, opacity .2s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-place-order:hover { background: var(--green-lt); }
+    .btn-place-order:disabled { opacity: .5; cursor: not-allowed; background: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav.top-nav { padding: 0 16px; }
+      .cat-nav-wrapper { padding: 0 16px; }
+      .cat-nav a { font-size: 9px; padding: 12px 10px; }
+      .menu-section, .gallery-section { padding: 48px 20px 0; }
+      .hero-title { font-size: 56px; }
+      .photo-strip { grid-template-columns: repeat(3, 1fr); height: 140px; }
+      .photo-strip-item:nth-child(4), .photo-strip-item:nth-child(5) { display: none; }
+      .featured-cards { grid-template-columns: 1fr; }
+      .split-section { grid-template-columns: 1fr; }
+      .split-photo { min-height: 0; position: static; }
+      .split-photo img { position: static; width: 100%; height: 220px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 1; aspect-ratio: 1; }
+      .cart-drawer { width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="top-nav">
+  <a class="nav-logo" href="#">
+    <img src="Logo.jpg" alt="Samara Kitchen Logo" />
+    <div class="nav-brand">
+      <span>SAMARA</span>
+      <span>KITCHEN</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="#">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      Back to Home
+    </a>
+    <button class="nav-cart-btn" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Order Online
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a class="btn-book" href="tel:+13474486713">Book a Table</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Modern American Fusion &nbsp;·&nbsp; Pasta &nbsp;·&nbsp; Sushi</p>
+    <h1 class="hero-title">Our <em>Menu</em></h1>
+    <p class="hero-sub">Bold Flavors. Elevated Comfort.</p>
+    <div class="hero-order-cta">
+      <button class="btn-order-hero" onclick="openCart()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Order Online — Pick Up or Delivery
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PHOTO STRIP ═══════════════════ -->
+<div class="photo-strip">
+  <div class="photo-strip-item"><img src="IMG_5157.jpg" alt="Sushi Rolls" /></div>
+  <div class="photo-strip-item"><img src="IMG_5160.jpg" alt="Glazed Salmon" /></div>
+  <div class="photo-strip-item"><img src="IMG_5159.jpg" alt="Smash Burger" /></div>
+  <div class="photo-strip-item"><img src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="Pasta" /></div>
+  <div class="photo-strip-item"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
+</div>
+
+<!-- ═══════════════════ CATEGORY NAV ═══════════════════ -->
+<div class="cat-nav-wrapper">
+  <nav class="cat-nav">
+    <a href="#signature">Signature Dishes</a>
+    <a href="#sharing">For Sharing</a>
+    <a href="#starters">Starters &amp; Shareables</a>
+    <a href="#pasta">Pasta Signatures</a>
+    <a href="#burgers">Burgers</a>
+    <a href="#mains">Signature Mains</a>
+    <a href="#salad">Caesar Salad</a>
+    <a href="#sushi">Sushi &amp; Rolls</a>
+    <a href="#sides">Sides</a>
+    <a href="#kids">Kids Menu</a>
+    <a href="#desserts">Desserts</a>
+  </nav>
+</div>
+
+
+<!-- ═══════════════════ SIGNATURE DISHES ═══════════════════ -->
+<section class="menu-section" id="signature">
+  <div class="section-head">
+    <p class="section-eyebrow">Not to Miss</p>
+    <h2 class="section-title">Signature Dishes</h2>
+  </div>
+  <div class="featured-cards">
+    <div class="dish-card">
+      <img class="dish-card-img" src="IMG_5157.jpg" alt="Tokyo Crispy Rice" />
+      <div class="dish-card-body">
+        <div class="dish-card-name">Tokyo Crispy Rice</div>
+        <div class="dish-card-desc">Crispy golden rice topped with creamy avocado, spicy mayo, and a delicate eel glaze.</div>
+        <div class="dish-card-footer">
+          <div class="dish-card-price">From $11.99</div>
+          <button class="add-btn" onclick="addVariant('Tokyo Crispy Rice', [{label:'Tuna',price:12.99},{label:'Salmon',price:11.99}], this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-card-img" src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="La Carbonara Suprema" />
+      <div class="dish-card-body">
+        <div class="dish-card-name">La Carbonara Suprema</div>
+        <div class="dish-card-desc">Rich and silky Roman-style carbonara with crispy guanciale, egg yolk, and aged parmesan.</div>
+        <div class="dish-card-footer">
+          <div class="dish-card-price">$19.99</div>
+          <button class="add-btn" onclick="addItem('La Carbonara Suprema', 19.99, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-card-img" src="IMG_5158.jpg" alt="Ribeye Steak" />
+      <div class="dish-card-body">
+        <div class="dish-card-name">Ribeye Steak 18oz — Chef's Cut</div>
+        <div class="dish-card-desc">Premium hand-cut ribeye finished with smoky chimichurri. +$8 garlic butter shrimp upgrade.</div>
+        <div class="dish-card-footer">
+          <div class="dish-card-price">$49</div>
+          <button class="add-btn" onclick="addItem('Ribeye Steak 18oz — Chef\'s Cut', 49, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-card-img" src="8983E8D1-CE66-4212-ABCF-1267EAF50017.JPG" alt="Chicken Roulade Supreme" />
+      <div class="dish-card-body">
+        <div class="dish-card-name">Chicken Roulade Supreme</div>
+        <div class="dish-card-desc">Chicken breast rolled with prosciutto, mozzarella, and pesto, baked in marinara. With mashed potato.</div>
+        <div class="dish-card-footer">
+          <div class="dish-card-price">$23</div>
+          <button class="add-btn" onclick="addItem('Chicken Roulade Supreme', 23, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ FOR SHARING ═══════════════════ -->
+<section class="menu-section" id="sharing">
+  <div class="section-head">
+    <p class="section-eyebrow">For Two</p>
+    <h2 class="section-title">For Sharing</h2>
+  </div>
+  <div class="split-section">
+    <div class="split-photo"><img src="DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG" alt="Grand Board" /></div>
+    <div class="split-items">
+      <div class="menu-item featured-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Samara Grand Surf &amp; Turf Board</div>
+          <div class="menu-item-desc">18oz ribeye, garlic butter shrimp, Argentine chorizo, fries, vegetables, chimichurri &amp; BBQ sauces.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$78</div>
+          <button class="add-btn" onclick="addItem('Samara Grand Surf & Turf Board (For Two)', 78, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ STARTERS ═══════════════════ -->
+<section class="menu-section" id="starters">
+  <div class="section-head">
+    <p class="section-eyebrow">To Start</p>
+    <h2 class="section-title">Starters &amp; Shareables</h2>
+  </div>
+  <div class="section-photo">
+    <img src="BEB33E6B-977F-412F-A044-07C3D0399885.JPG" alt="Starters" />
+    <span class="section-photo-label">Perfect for sharing</span>
+  </div>
+  <div class="menu-items">
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Rock Shrimp Tempura</div>
+        <div class="menu-item-desc">Lightly battered crispy shrimp tossed in a creamy spicy sauce, finished with scallions.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$15.99</div>
+        <button class="add-btn" onclick="addItem('Rock Shrimp Tempura', 15.99, this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Crispy Calamari Marinara</div>
+        <div class="menu-item-desc">Lightly fried calamari with house-made marinara and fresh lemon.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$15.99</div>
+        <button class="add-btn" onclick="addItem('Crispy Calamari Marinara', 15.99, this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Sticky BBQ Wings</div>
+        <div class="menu-item-desc">Juicy wings glazed in smoky BBQ sauce, caramelized to perfection.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$11.99</div>
+        <button class="add-btn" onclick="addItem('Sticky BBQ Wings', 11.99, this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Loaded Fries</div>
+        <div class="menu-item-desc">Crispy fries with melted cheese, smoked bacon, scallions, and house sauce.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$12.99</div>
+        <button class="add-btn" onclick="addItem('Loaded Fries', 12.99, this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Crispy Burrata</div>
+        <div class="menu-item-desc">Golden burrata over warm marinara, finished with parmesan and pistachio.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$14.99</div>
+        <button class="add-btn" onclick="addItem('Crispy Burrata', 14.99, this)">+ Add</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ PASTA ═══════════════════ -->
+<section class="menu-section" id="pasta">
+  <div class="section-head">
+    <p class="section-eyebrow">Handcrafted</p>
+    <h2 class="section-title">Pasta Signatures</h2>
+  </div>
+  <div class="split-section">
+    <div class="split-items">
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Chicken Parmesan Classico</div>
+          <div class="menu-item-desc">Crispy breaded chicken, rich marinara, melted mozzarella, over pasta.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$17.99</div>
+          <button class="add-btn" onclick="addItem('Chicken Parmesan Classico', 17.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Spicy Shrimp Vodka Pasta</div>
+          <div class="menu-item-desc">Shrimp in creamy tomato vodka sauce with a subtle spicy finish.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$16.99</div>
+          <button class="add-btn" onclick="addItem('Spicy Shrimp Vodka Pasta', 16.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Pesto Chicken Fettuccine</div>
+          <div class="menu-item-desc">Grilled chicken with fresh basil pesto and parmesan over fettuccine.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$15.99</div>
+          <button class="add-btn" onclick="addItem('Pesto Chicken Fettuccine', 15.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">La Carbonara Suprema</div>
+          <div class="menu-item-desc">Roman-style carbonara with guanciale, egg yolk, and aged parmesan.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$19.99</div>
+          <button class="add-btn" onclick="addItem('La Carbonara Suprema', 19.99, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="split-photo"><img src="951F7CDE-29DF-4008-BA00-99C02EC428FE.PNG" alt="Pasta" /></div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ BURGERS ═══════════════════ -->
+<section class="menu-section" id="burgers">
+  <div class="section-head">
+    <p class="section-eyebrow">All on Brioche</p>
+    <h2 class="section-title">Burgers</h2>
+  </div>
+  <div class="split-section">
+    <div class="split-photo"><img src="IMG_5159.jpg" alt="Burgers" /></div>
+    <div class="split-items">
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Tennessee Smoke Burger</div>
+          <div class="menu-item-desc">Beef patty, cheddar, smoked bacon, BBQ glaze, caramelized onions on brioche.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$16.99</div>
+          <button class="add-btn" onclick="addItem('Tennessee Smoke Burger', 16.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Barbecue Cheeseburger</div>
+          <div class="menu-item-desc">Classic beef burger with melted cheese, crispy bacon, and smoky BBQ sauce.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$16.99</div>
+          <button class="add-btn" onclick="addItem('Barbecue Cheeseburger', 16.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Chicken Burger</div>
+          <div class="menu-item-desc">Grilled or crispy chicken, lettuce, tomato, and house sauce on brioche.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$15.99</div>
+          <button class="add-btn" onclick="addItem('Chicken Burger', 15.99, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ SIGNATURE MAINS ═══════════════════ -->
+<section class="menu-section" id="mains">
+  <div class="section-head">
+    <p class="section-eyebrow">Entrées</p>
+    <h2 class="section-title">Signature Mains</h2>
+  </div>
+  <div class="section-photo">
+    <img src="IMG_5160.jpg" alt="Honey Garlic Glazed Salmon" />
+    <span class="section-photo-label">Honey Garlic Glazed Salmon</span>
+  </div>
+  <div class="menu-items">
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Honey Garlic Glazed Salmon</div>
+        <div class="menu-item-desc">Pan-seared salmon with sweet garlic glaze and seasonal vegetables.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$26</div>
+        <button class="add-btn" onclick="addItem('Honey Garlic Glazed Salmon', 26, this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Garlic Butter Shrimp Plate</div>
+        <div class="menu-item-desc">Succulent shrimp sautéed in garlic butter, served with vegetables.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="price-multi">
+          <small>With Rice</small><span>$20.99</span>
+          <small style="margin-top:4px">With Pasta</small><span>$22.99</span>
+        </div>
+        <button class="add-btn" onclick="addVariant('Garlic Butter Shrimp Plate', [{label:'With Rice',price:20.99},{label:'With Pasta',price:22.99}], this)">+ Add</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Teriyaki Chicken Bowl</div>
+        <div class="menu-item-desc">Grilled chicken with teriyaki glaze, rice and vegetables.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$17.99</div>
+        <button class="add-btn" onclick="addItem('Teriyaki Chicken Bowl', 17.99, this)">+ Add</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ CAESAR SALAD ═══════════════════ -->
+<section class="menu-section" id="salad">
+  <div class="section-head">
+    <p class="section-eyebrow">Greens</p>
+    <h2 class="section-title">Caesar Salad</h2>
+  </div>
+  <div class="menu-items">
+    <div class="menu-item">
+      <div class="menu-item-left">
+        <div class="menu-item-name">Classic Caesar</div>
+        <div class="menu-item-desc">Fresh romaine, parmesan, croutons, and Caesar dressing. Add Chicken +$4 · Shrimp +$5 · Salmon +$8.</div>
+      </div>
+      <div class="menu-item-right">
+        <div class="menu-item-price">$10.99</div>
+        <button class="add-btn" onclick="addItem('Classic Caesar Salad', 10.99, this)">+ Add</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ SUSHI ═══════════════════ -->
+<section class="menu-section" id="sushi">
+  <div class="section-head">
+    <p class="section-eyebrow">Fresh Daily</p>
+    <h2 class="section-title">Sushi &amp; Rolls</h2>
+  </div>
+  <div class="split-section">
+    <div class="split-photo"><img src="IMG_5156.jpg" alt="Sushi & Rolls" /></div>
+    <div class="split-items">
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Tokyo Roll</div>
+          <div class="menu-item-desc">Tuna, salmon, avocado, cucumber, jalapeño, spicy mayo.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$17.99</div>
+          <button class="add-btn" onclick="addItem('Tokyo Roll', 17.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Dynamite Roll</div>
+          <div class="menu-item-desc">Spicy tuna and asparagus with eel sauce.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$16.99</div>
+          <button class="add-btn" onclick="addItem('Dynamite Roll', 16.99, this)">+ Add</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left">
+          <div class="menu-item-name">Tempura Crunch Roll</div>
+          <div class="menu-item-desc">Crispy shrimp tempura with cucumber and spicy mayo.</div>
+        </div>
+        <div class="menu-item-right">
+          <div class="menu-item-price">$16.99</div>
+          <button class="add-btn" onclick="addItem('Tempura Crunch Roll', 16.99, this)">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ SIDES ═══════════════════ -->
+<section class="menu-section" id="sides">
+  <div class="section-head">
+    <p class="section-eyebrow">Add On</p>
+    <h2 class="section-title">Sides</h2>
+  </div>
+  <div class="menu-items">
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">French Fries</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$4.99</div><button class="add-btn" onclick="addItem('French Fries', 4.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Mashed Potato</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><button class="add-btn" onclick="addItem('Mashed Potato', 5.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Baked Potato</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><button class="add-btn" onclick="addItem('Baked Potato', 5.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Sautéed Vegetables</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$5.99</div><button class="add-btn" onclick="addItem('Sautéed Vegetables', 5.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Rice</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$4.99</div><button class="add-btn" onclick="addItem('Rice', 4.99, this)">+ Add</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ KIDS MENU ═══════════════════ -->
+<section class="menu-section" id="kids">
+  <div class="section-head">
+    <p class="section-eyebrow">Includes Juice or Soda</p>
+    <h2 class="section-title">Kids Menu</h2>
+  </div>
+  <div class="menu-items">
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Butter Pasta</div><div class="menu-item-desc">Simple pasta with butter and parmesan.</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$9.99</div><button class="add-btn" onclick="addItem('Butter Pasta (Kids)', 9.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Chicken Tenders &amp; Fries</div><div class="menu-item-desc">Crispy tenders with fries.</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$10.99</div><button class="add-btn" onclick="addItem('Chicken Tenders & Fries (Kids)', 10.99, this)">+ Add</button></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-left"><div class="menu-item-name">Chicken Burger &amp; Fries</div><div class="menu-item-desc">Signature crispy chicken burger with fries.</div></div>
+      <div class="menu-item-right"><div class="menu-item-price">$11.99</div><button class="add-btn" onclick="addItem('Chicken Burger & Fries (Kids)', 11.99, this)">+ Add</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ DESSERTS ═══════════════════ -->
+<section class="menu-section" id="desserts">
+  <div class="section-head">
+    <p class="section-eyebrow">Sweet Finish</p>
+    <h2 class="section-title">Desserts</h2>
+  </div>
+  <div class="split-section">
+    <div class="split-items">
+      <div class="menu-item">
+        <div class="menu-item-left"><div class="menu-item-name">Classic Tiramisu</div><div class="menu-item-desc">Espresso-soaked layers with mascarpone cream.</div></div>
+        <div class="menu-item-right"><div class="menu-item-price">$8.99</div><button class="add-btn" onclick="addItem('Classic Tiramisu', 8.99, this)">+ Add</button></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-left"><div class="menu-item-name">Chocolate Lava Cake</div><div class="menu-item-desc">Warm cake with a molten center.</div></div>
+        <div class="menu-item-right"><div class="menu-item-price">$10.99</div><button class="add-btn" onclick="addItem('Chocolate Lava Cake', 10.99, this)">+ Add</button></div>
+      </div>
+    </div>
+    <div class="split-photo"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+
+<!-- ═══════════════════ GALLERY ═══════════════════ -->
+<section class="gallery-section">
+  <div class="section-head">
+    <p class="section-eyebrow">From Our Kitchen</p>
+    <h2 class="section-title">Gallery</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall"><img src="IMG_5159.jpg" alt="Smash Burger" /></div>
+    <div class="gallery-item"><img src="IMG_5157.jpg" alt="Sushi Rolls" /></div>
+    <div class="gallery-item"><img src="IMG_5160.jpg" alt="Glazed Salmon" /></div>
+    <div class="gallery-item"><img src="IMG_5158.jpg" alt="Grilled Octopus" /></div>
+    <div class="gallery-item"><img src="3B92BF93-6A1E-4778-AD19-9199ECC3BFF6.JPG" alt="Dessert" /></div>
+    <div class="gallery-item wide"><img src="DB7FE938-B07B-43EB-9BDB-4E679750AEAD.JPG" alt="Dishes" /></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CTA ═══════════════════ -->
+<section class="cta-section">
+  <p class="cta-eyebrow">Ready to dine?</p>
+  <h2 class="cta-title">Walk-ins welcome.<br>Reservations guaranteed.</h2>
+  <p class="cta-sub">Astoria, NY &nbsp;·&nbsp; (347) 448-6713</p>
+  <div class="cta-buttons">
+    <button class="btn-primary" onclick="openCart()" style="border:none;cursor:pointer;">Order Online Now</button>
+    <a class="btn-primary" href="tel:+13474486713">Book a Table — (347) 448-6713</a>
+    <a class="btn-secondary" href="#">Back to Home</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Samara Kitchen &nbsp;·&nbsp; Fusion Cuisine &nbsp;·&nbsp; Astoria, NY &nbsp;·&nbsp; (347) 448-6713
+</footer>
+
+
+<!-- ═══════════════════ CART DRAWER ═══════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div>
+      <h2>Your Order</h2>
+      <div class="cart-header-sub">SAMARA KITCHEN</div>
+    </div>
+    <button class="cart-close" onclick="closeCart()">&#x2715;</button>
+  </div>
+
+  <div class="order-type-tabs" id="order-type-tabs-wrapper">
+    <button class="order-tab active" id="tabPickup" onclick="setOrderType('pickup')">🏠 Pick Up</button>
+    <button class="order-tab" id="tabDelivery" onclick="setOrderType('delivery')">🛵 Delivery</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🍽️</div>
+      <p>Your order is empty</p>
+      <small>Add dishes from the menu to get started</small>
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-totals" id="cartTotals" style="display:none">
+      <div class="cart-total-row"><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+      <div class="cart-total-row"><span>Tax (8.875%)</span><span id="taxVal">$0.00</span></div>
+      <div class="cart-total-row grand"><span>Total</span><span id="totalVal">$0.00</span></div>
+    </div>
+
+    <div class="checkout-form" id="checkoutForm" style="display:none">
+      <input class="form-input" id="custName" type="text" placeholder="Your name *" required />
+      <input class="form-input" id="custPhone" type="tel" placeholder="Your phone number *" required />
+      <textarea class="form-input textarea" id="custNotes" placeholder="Special instructions (allergies, preferences…)"></textarea>
+    </div>
+
+    <button class="btn-place-order" id="placeOrderBtn" onclick="placeOrder()" style="display:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Place Order
+    </button>
+  </div>
+
+  <!-- ✅ Confirmation screen (shown after order) -->
+  <div id="confirmScreen" style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px;text-align:center;flex:1;">
+    <div style="font-size:56px;margin-bottom:20px;">✅</div>
+    <h3 style="font-family:var(--font-serif);font-size:32px;color:var(--cream);margin-bottom:12px;">Order Received!</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;">We got your order and will confirm shortly.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:32px;">Questions? Call us at <a href="tel:+13474486713" style="color:var(--gold);text-decoration:none;">(347) 448-6713</a></p>
+    <div id="confirmSummary" style="background:var(--bg3);border:1px solid var(--border);padding:20px 24px;width:100%;text-align:left;font-size:13px;color:var(--muted);border-radius:2px;margin-bottom:24px;"></div>
+    <button onclick="resetOrder()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:12px 28px;cursor:pointer;font-family:var(--font-sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;width:100%;transition:color .2s,border-color .2s;"
+      onmouseover="this.style.color='var(--cream)';this.style.borderColor='var(--gold)'"
+      onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">
+      Start New Order
+    </button>
+  </div>
+</div>
+
+<!-- Variant picker modal -->
+<div id="variantModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center;">
+  <div style="background:var(--bg2);border:1px solid var(--border);padding:32px;max-width:360px;width:90%;border-radius:4px;">
+    <h3 style="font-family:var(--font-serif);font-size:26px;color:var(--cream);margin-bottom:8px;" id="variantTitle">Choose option</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:24px;">Select one to add to your order</p>
+    <div id="variantOptions" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <button onclick="closeVariant()" style="margin-top:20px;background:none;border:1px solid var(--border);color:var(--muted);padding:10px 20px;cursor:pointer;font-family:var(--font-sans);font-size:11px;letter-spacing:.15em;text-transform:uppercase;width:100%;transition:color .2s;">Cancel</button>
+  </div>
+</div>
+
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────
+  // Replace with the restaurant's email address:
+  const RESTAURANT_EMAIL = 'samarakitcheng@gmail.com';
+  const TAX_RATE = 0.08875;
+  // ────────────────────────────────────────────────────
+
+  let cart = [];
+  let orderType = 'pickup';
+
+  /* ── Cart open/close ── */
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Order type ── */
+  function setOrderType(type) {
+    orderType = type;
+    document.getElementById('tabPickup').classList.toggle('active', type === 'pickup');
+    document.getElementById('tabDelivery').classList.toggle('active', type === 'delivery');
+  }
+
+  /* ── Add item directly ── */
+  function addItem(name, price, btn) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) existing.qty++;
+    else cart.push({ name, price, qty: 1 });
+    updateCart();
+    flashBtn(btn);
+    openCart();
+  }
+
+  /* ── Add item with variant picker ── */
+  function addVariant(name, variants, btn) {
+    document.getElementById('variantTitle').textContent = name;
+    const container = document.getElementById('variantOptions');
+    container.innerHTML = '';
+    variants.forEach(v => {
+      const b = document.createElement('button');
+      b.style.cssText = 'background:var(--bg3);border:1px solid var(--border);color:var(--cream);padding:14px 18px;cursor:pointer;font-family:var(--font-sans);font-size:13px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s;width:100%;';
+      b.innerHTML = `<span>${v.label}</span><span style="color:var(--gold);font-family:var(--font-serif);font-size:18px;">$${v.price.toFixed(2)}</span>`;
+      b.onmouseover = () => b.style.borderColor = 'var(--gold)';
+      b.onmouseout  = () => b.style.borderColor = 'var(--border)';
+      b.onclick = () => {
+        const fullName = `${name} (${v.label})`;
+        const existing = cart.find(i => i.name === fullName);
+        if (existing) existing.qty++;
+        else cart.push({ name: fullName, price: v.price, qty: 1 });
+        updateCart();
+        closeVariant();
+        flashBtn(btn);
+        openCart();
+      };
+      container.appendChild(b);
+    });
+    document.getElementById('variantModal').style.display = 'flex';
+  }
+  function closeVariant() { document.getElementById('variantModal').style.display = 'none'; }
+
+  /* ── Qty controls ── */
+  function changeQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    updateCart();
+  }
+
+  /* ── Update cart UI ── */
+  function updateCart() {
+    const count    = cart.reduce((s, i) => s + i.qty, 0);
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const tax      = subtotal * TAX_RATE;
+    const total    = subtotal + tax;
+
+    const countEl = document.getElementById('cartCount');
+    countEl.textContent = count;
+    countEl.classList.toggle('visible', count > 0);
+
+    document.getElementById('subtotalVal').textContent = '$' + subtotal.toFixed(2);
+    document.getElementById('taxVal').textContent      = '$' + tax.toFixed(2);
+    document.getElementById('totalVal').textContent    = '$' + total.toFixed(2);
+
+    const hasItems = cart.length > 0;
+    document.getElementById('cartTotals').style.display   = hasItems ? 'block' : 'none';
+    document.getElementById('checkoutForm').style.display = hasItems ? 'flex' : 'none';
+    document.getElementById('placeOrderBtn').style.display = hasItems ? 'flex' : 'none';
+
+    const itemsEl = document.getElementById('cartItems');
+    if (!hasItems) {
+      itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🍽️</div><p>Your order is empty</p><small>Add dishes from the menu to get started</small></div>`;
+      return;
+    }
+    itemsEl.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn minus" onclick="changeQty(${i}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ── Flash add button ── */
+  function flashBtn(btn) {
+    if (!btn) return;
+    btn.classList.add('in-cart');
+    btn.textContent = '✓ Added';
+    setTimeout(() => { btn.classList.remove('in-cart'); btn.textContent = '+ Add'; }, 1800);
+  }
+
+  /* ── PLACE ORDER — sends email automatically via FormSubmit ── */
+  async function placeOrder() {
+    const name  = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const notes = document.getElementById('custNotes').value.trim();
+
+    if (!name)  { document.getElementById('custName').focus();  return; }
+    if (!phone) { document.getElementById('custPhone').focus(); return; }
+
+    const btn = document.getElementById('placeOrderBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;"></span> Sending…';
+
+    // Add spin animation
+    if (!document.getElementById('spinStyle')) {
+      const s = document.createElement('style');
+      s.id = 'spinStyle';
+      s.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+      document.head.appendChild(s);
+    }
+
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const tax      = subtotal * TAX_RATE;
+    const total    = subtotal + tax;
+    const typeLabel = orderType === 'pickup' ? 'PICK UP' : 'DELIVERY';
+
+    // Build readable order list
+    const itemLines = cart.map(i =>
+      `${i.qty}x ${i.name}  —  $${(i.price * i.qty).toFixed(2)}`
+    ).join('\n');
+
+    const emailBody = `
+NEW ONLINE ORDER — SAMARA KITCHEN
+===================================
+Type:     ${typeLabel}
+Customer: ${name}
+Phone:    ${phone}
+${notes ? 'Notes:    ' + notes : ''}
+
+ORDER ITEMS:
+${itemLines}
+
+-----------------------------------
+Subtotal: $${subtotal.toFixed(2)}
+Tax (8.875%): $${tax.toFixed(2)}
+TOTAL: $${total.toFixed(2)}
+===================================
+Order received via samarakitchen.com
+    `.trim();
+
+    try {
+      // FormSubmit sends the form data as email — completely automatic
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: '6c71041e-1f47-4bb7-b244-44cfba2cbcf9',
+          subject: `🍽️ Nuevo Pedido ${typeLabel} — ${name} — $${total.toFixed(2)}`,
+          from_name: 'Samara Kitchen Online Orders',
+          name: name,
+          phone: phone,
+          order_type: typeLabel,
+          order_items: itemLines,
+          subtotal: '$' + subtotal.toFixed(2),
+          tax: '$' + tax.toFixed(2),
+          total: '$' + total.toFixed(2),
+          notes: notes || 'Ninguna'
+        })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        showConfirmation(name, typeLabel, total, itemLines);
+      } else {
+        throw new Error('Error al enviar');
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Place Order';
+      alert('Error de conexión. Por favor llámanos al (347) 448-6713 para hacer tu pedido.');
+    }
+  }
+
+  /* ── Show confirmation screen ── */
+  function showConfirmation(name, type, total, itemLines) {
+    // Hide cart content, show confirmation
+    document.getElementById('cartItems').style.display   = 'none';
+    document.getElementById('cartTotals').style.display  = 'none';
+    document.getElementById('checkoutForm').style.display = 'none';
+    document.getElementById('placeOrderBtn').style.display = 'none';
+    document.getElementById('order-type-tabs-wrapper').style.display = 'none';
+
+    const summary = document.getElementById('confirmSummary');
+    summary.innerHTML = `
+      <div style="margin-bottom:10px;color:var(--cream);font-weight:600;">Order Summary</div>
+      <div style="white-space:pre-line;line-height:1.8;">${itemLines}</div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--cream);font-weight:600;">Total: $${total.toFixed(2)}</div>
+      <div style="margin-top:6px;font-size:11px;">${type} · ${name}</div>
+    `;
+    document.getElementById('confirmScreen').style.display = 'flex';
+  }
+
+  /* ── Reset for new order ── */
+  function resetOrder() {
+    cart = [];
+    orderType = 'pickup';
+    document.getElementById('cartItems').style.display = '';
+    document.getElementById('order-type-tabs-wrapper').style.display = '';
+    document.getElementById('confirmScreen').style.display = 'none';
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('custNotes').value = '';
+    const btn = document.getElementById('placeOrderBtn');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Place Order';
+    setOrderType('pickup');
+    updateCart();
+    closeCart();
+  }
+
+  /* Close variant modal on backdrop click */
+  document.getElementById('variantModal').addEventListener('click', function(e) {
+    if (e.target === this) closeVariant();
+  });
+</script>
+
+</body>
+</html>
